@@ -21,27 +21,33 @@ reports "no spec available" instead of failing.
 ## 2. Standards axis
 
 Read `CODING_STANDARDS.md` in full: the Fowler baseline plus this repo's
-risk-surface, system, and deployment smells. A documented ADR accepting a
+risk-surface, design, Clean Code, build/debug hygiene, system, and deployment
+smells. A documented ADR accepting a
 tradeoff suppresses that smell; cite the ADR instead of re-flagging it. An
 open `docs/questions/` entry does not suppress a smell — it means the
 answer was assumed, so check the diff against what that entry says it
 assumed, and flag any divergence.
 
-Check the diff against seven areas:
+Check the diff against eight areas:
 
 1. **Security**: input validation, auth/authorization, data exposure, the
    Trust-on-Read and Unbounded Exposure smells specifically.
 2. **Performance & efficiency**: algorithmic complexity, the
    Recompute-Over-Maintain smell specifically, unnecessary computation.
-3. **Code quality**: naming, function/class size, duplication, the full
-   Fowler baseline.
-4. **Architecture & design**: separation of concerns, dependency direction,
-   error handling, the Silent Convention Deviation smell specifically, and
-   the Shallow Module / Leaky Seam smells using the `codebase-design`
-   vocabulary (module, interface, seam, depth) rather than looser terms.
-5. **Testing & documentation**: coverage of the changed behavior, comment
-   necessity and clarity, the Implied Protection smell specifically where
-   docs overclaim a guarantee.
+3. **Code quality**: naming, function/class cohesion, duplication, the full
+   Fowler baseline, and the Clean Code smells (`Flag Argument`, `Mixed Levels
+   of Abstraction`, `Command-Query Violation`, `Commented-Out Code / Noise
+   Comments`, `Null / Sentinel Smuggling`) without breaking `codebase-design`
+   module depth.
+4. **Architecture & design**: separation of concerns, layered dependency
+   direction (`Layer Violation`, `Unwrapped Third-Party Boundary`), System
+   Context-to-Deployment traceability against `CONTEXT.md`, error handling, the
+   Silent Convention Deviation smell specifically, and the Shallow Module /
+   Leaky Seam smells using the `codebase-design` vocabulary (module, interface,
+   seam, depth) rather than looser terms.
+5. **Testing & documentation**: coverage of the changed behavior (F.I.R.S.T.
+   test hygiene), comment necessity and clarity, the Implied Protection smell
+   specifically where docs overclaim a guarantee.
 6. **System behavior**: if the diff crosses a process, service, or
    independent-rate boundary, check it against the system smells —
    Unbounded Wait, Blind Retry, Unbounded Buffer, Shared Write Site,
@@ -52,6 +58,21 @@ Check the diff against seven areas:
    contract, config, or a network-facing surface, check it against the
    deployment smells in `CODING_STANDARDS.md`. If nothing in the diff
    reaches production directly, say so and skip.
+8. **Compilation, debugger verification & debug hygiene** (see
+   `skills/software-craftsmanship/SKILL.md`):
+   - **Compile & static strictness**: run the project's build/compile checks
+     with strict warnings and sanitizers where supported (e.g., C/C++
+     `-Wall -Wextra -Werror -g -fsanitize=address,undefined` or `-fsanitize=thread`;
+     Python `python3 -m py_compile` and `python3 -X dev -W error`).
+   - **Scripted debugger verification**: for risky, stateful, concurrent,
+     low-level, or boundary-parsing diff paths, run non-interactive debugger
+     probes (`gdb -batch`, `lldb -b`, `python3 -m pdb -c ...`, or `pydb`)
+     against a test or repro to verify stack frames, locals, and invariants
+     rather than relying solely on static reading.
+   - **Debug hygiene**: check for `Leftover Debug Hook`, `Suppressed
+     Compiler/Sanitizer Warning`, and `Debug/Release Build Leak`.
+   - If no runnable toolchain exists in the environment, record
+     `"Static-only: <reason>"` explicitly rather than skipping silently.
 
 ## 3. Spec axis
 
@@ -75,6 +96,11 @@ wrong. Quote the spec line for each finding.
 
 ## ✅ Good practices — what's done well
 - <specific thing, not generic praise>
+
+## Build & Debugger Verification
+- Compiler / sanitizer check: <command + result, or "Static-only: <reason>">
+- Debugger probes (`gdb`/`lldb`/`pdb`/`pydb`): <probe + verified invariant, or "Not required: <reason>">
+- Debug hygiene: <clean, or reference to flagged smell above>
 
 ## Spec
 - Missing: <requirement, quoted>

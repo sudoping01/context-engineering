@@ -6,12 +6,12 @@ disable-model-invocation: true
 
 # Router
 
-Nobody remembers seventeen skills. This is the map.
+Nobody remembers eighteen skills. This is the map.
 
 ## Main flow: idea to shipped
 
 1. **`grilling`** sharpens the idea by interview, pulling `CONTEXT.md`'s
-   standing Risk, System, and Deployment Surface questions in
+   standing Risk, Architecture, System, and Deployment Surface questions in
    automatically.
    Settle every branch before code exists.
 2. **Does the change span more than one module, process, or service?**
@@ -26,9 +26,13 @@ Nobody remembers seventeen skills. This is the map.
    **`prototype`** — throwaway code that answers exactly that question,
    then folds the verdict back in. If one can't be settled at all, it
    becomes a `docs/questions/` entry, not a silent default.
-4. **Build.** `tdd` drives the red/green loop at the seams agreed in step 1.
+4. **Build.** `tdd` drives the red/green loop at the seams agreed in step 1,
+   guided by `codebase-design` (deep modules) and `software-craftsmanship`
+   (layered architecture + Clean Code standards).
 5. **`code-review`** before merge — two-axis, Standards + Spec, against
-   `CODING_STANDARDS.md` and the originating spec.
+   `CODING_STANDARDS.md` and the originating spec, plus compiler/sanitizer and
+   scripted debugger verification (`gdb`/`lldb`/`pdb`/`pydb`) per
+   `software-craftsmanship`.
 6. **`deployment-readiness`** before the change reaches shared or
    production infrastructure. **`release-management`** for the release
    itself and the window after it ships.
@@ -56,14 +60,18 @@ Nobody remembers seventeen skills. This is the map.
 
 ## Vocabulary underneath
 
-Three references other skills pull in; reach for them directly when the
-words are the problem, not the process.
+Four references other skills pull in; reach for them directly when the
+words or discipline are the problem, not the process.
 
 - **`domain-modeling`**: keeps `CONTEXT.md`'s glossary honest. The active
   discipline behind `grilling`, not a document you read once.
 - **`codebase-design`**: the deep-module vocabulary (module, interface,
   seam, adapter, depth, leverage, locality) for a module's *shape*. `tdd`,
   `code-review`, and `improve-architecture` all speak it.
+- **`software-craftsmanship`**: layered architecture from System Context to
+  Deployment (ASRs/NFRs, layer boundaries, dependency direction), Clean Code
+  standards harmonized with deep modules, and compilation/debugger-verified
+  review (`gdb`/`lldb`/`pdb`/`pydb`, sanitizers, debug hygiene).
 - **`system-design`**: the vocabulary one level up (boundary, contract,
   consistency, backpressure, cascading failure, idempotency) for how the
   parts fit and how the whole degrades. Reach for it directly when the

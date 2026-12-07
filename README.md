@@ -70,6 +70,8 @@ checklist, rather than trusting judgment alone.
     │   └── SKILL.md
     ├── router
     │   └── SKILL.md
+    ├── software-craftsmanship
+    │   └── SKILL.md
     ├── system-design
     │   └── SKILL.md
     ├── tdd
@@ -94,8 +96,8 @@ same content reaches Claude Code without a second copy to maintain. If
 Claude Code later adds native `AGENTS.md` support, the bridge file can be
 deleted.
 
-Fill in `CONTEXT.md`'s glossary and its Risk, System, and Deployment
-Surface answers as they resolve. Create the first ADR in `docs/adr/` the
+Fill in `CONTEXT.md`'s glossary and its Risk, Architecture, System, and
+Deployment Surface answers as they resolve. Create the first ADR in `docs/adr/` the
 first time one of those questions gets a real answer worth remembering —
 and the first entry in `docs/questions/` the first time one of them
 *can't* be answered, so the gap is recorded instead of silently defaulted.
@@ -113,8 +115,12 @@ git-safety). Short version:
 2. **`system-design`** whenever the change spans more than one module,
    process, or service — it supplies the frontier nodes `grilling` asks
    about boundaries, data flow, partial failure, and capacity.
-3. **`tdd`** to build, informed by `codebase-design` for module shape.
-4. **`code-review`** on the diff before merge.
+3. **`tdd`** to build, informed by `codebase-design` for module shape and
+   `software-craftsmanship` for layered architecture (System Context to
+   Deployment) and Clean Code standards.
+4. **`code-review`** on the diff before merge — including compiler/sanitizer
+   checks, scripted debugger inspection (`gdb`/`lldb`/`pdb`/`pydb`), and debug
+   hygiene per `software-craftsmanship`.
 5. **`deployment-readiness`** before shipping to a shared or production
    environment, **`release-management`** for the release itself.
 6. **`improve-architecture`** and **`triage`** run on their own schedule,

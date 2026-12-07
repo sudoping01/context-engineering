@@ -14,7 +14,8 @@ questions answerable right now without guessing at answers you haven't
 heard yet.
 
 Always start the frontier by pulling in `CONTEXT.md`'s Risk Surface,
-System Surface, and Deployment Surface sections as standing nodes, in
+Architecture Surface, System Surface, and Deployment Surface sections as
+standing nodes, in
 addition to whatever the task itself raises. These don't get skipped
 because the user didn't mention them; that's the entire point of the
 standing list. Pull the System Surface whenever the change spans more than
@@ -72,7 +73,8 @@ in the interview; go ask.
 ## Done
 
 The session ends when the frontier is empty: every risk-surface question,
-every system-surface question, every deployment-surface question, every
+every architecture-surface question, every system-surface question, every
+deployment-surface question, every
 task-specific branch has either an explicit answer or a `docs/questions/`
 entry — never a silent default. Confirm the shared understanding with the
 user before writing any code, and read back the assumptions along with the
