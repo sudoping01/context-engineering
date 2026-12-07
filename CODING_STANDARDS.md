@@ -37,6 +37,40 @@ of re-raising it every review.
   — callers reach past the interface to get real work done, or two
   supposedly-independent adapters silently share mutable state.
 
+## Clean Code smells (see `skills/software-craftsmanship/SKILL.md` for the discipline)
+
+- **Flag Argument**: a boolean or enum control parameter that splits a function
+  into two distinct behaviors. Split into intention-revealing functions instead.
+- **Mixed Levels of Abstraction**: high-level business policy interleaved with
+  low-level parsing, SQL, IO, or bit manipulation in the same function. Keep
+  each function at one level of abstraction without creating shallow
+  pass-through modules.
+- **Command-Query Violation**: a function that both mutates state and returns a
+  query value, or triggers hidden side effects behind a query-like name.
+- **Unwrapped Third-Party Boundary**: external SDK, ORM, or library types
+  leaking directly into domain logic instead of staying behind a project-owned
+  adapter.
+- **Commented-Out Code / Noise Comments**: dead code left in comments, or
+  comments restating *what* the code does instead of explaining *why*
+  (invariants, constraints, or ADR trade-offs).
+- **Null / Sentinel Smuggling**: passing or returning `null`/`None` or magic
+  error codes across a boundary without an explicit contract, forcing defensive
+  checks at every caller.
+- **Layer Violation**: an inner layer (domain/application) importing or
+  depending on an outer layer (delivery/transport or infrastructure/storage).
+
+## Build & Debug Hygiene smells (see `skills/software-craftsmanship/SKILL.md` and `skills/code-review/SKILL.md`)
+
+- **Leftover Debug Hook**: interactive or ad-hoc debugging artifacts left in
+  the diff (`breakpoint()`, `pdb.set_trace()`, `pydb`, `debugger;`,
+  `__asm__("int3")`, stray `printf`/`print` probes).
+- **Suppressed Compiler/Sanitizer Warning**: silencing compiler diagnostics,
+  type errors, or sanitizer findings (ASan/UBSan/TSan) without fixing or
+  documenting the root cause.
+- **Debug/Release Build Leak**: debug-only flags (`-O0`, disabled assertions or
+  security checks, hardcoded debug toggles) leaking into release build configs,
+  or unintentional symbol stripping that breaks production post-mortems.
+
 ## System smells (see `skills/system-design/SKILL.md` for the vocabulary)
 
 - **Unbounded Wait**: a call across a process or network boundary with no

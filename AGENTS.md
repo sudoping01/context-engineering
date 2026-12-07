@@ -19,8 +19,8 @@ below — main flow, on-ramps, codebase health, and standalone tools.
 ## Before writing non-trivial code
 
 Interview first: `skills/grilling/SKILL.md`. It pulls in the standing
-questions from `CONTEXT.md` (Risk Surface, System Surface, Deployment
-Surface) as required frontier nodes, not optional ones. Don't guess at
+questions from `CONTEXT.md` (Risk Surface, Architecture Surface, System
+Surface, Deployment Surface) as required frontier nodes, not optional ones. Don't guess at
 unstated requirements; resolve them or ask. If a design question needs a
 runnable answer, detour through `skills/prototype/SKILL.md`. If it needs
 facts you don't have, delegate to `skills/research/SKILL.md` first.
@@ -40,6 +40,8 @@ backpressure, capacity, and contracts that cross a boundary.
 
 `skills/tdd/SKILL.md` for the red/green loop. `skills/codebase-design/SKILL.md`
 for the shared vocabulary on module shape and seams;
+`skills/software-craftsmanship/SKILL.md` for layered architecture (System
+Context to Deployment) and Clean Code standards;
 `skills/domain-modeling/SKILL.md` when the problem is that the words
 themselves are wrong. Log decisions, failures, and constraints as they
 happen in `skills/decision-record/SKILL.md`'s running record — tagged FACT
@@ -54,7 +56,9 @@ hypothesizing about the cause. Mid-conflict during a merge or rebase, use
 ## Before merging
 
 `skills/code-review/SKILL.md`. Reviews the diff against `CODING_STANDARDS.md`
-and the originating spec, output severity-tiered.
+and the originating spec, output severity-tiered, including compiler/sanitizer
+and scripted debugger verification (`gdb`/`lldb`/`pdb`/`pydb`) per
+`skills/software-craftsmanship/SKILL.md`.
 
 ## Before deploying or releasing
 

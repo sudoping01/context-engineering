@@ -29,6 +29,26 @@ for the thing being built, not a default assumed.
 - **Convention**: does a sibling module, repo, or prior ADR already solve an
   adjacent version of this problem? Point to it or note there's none.
 
+## Architecture Surface
+
+Standing frontier nodes for `grilling` grounded in moving cleanly from System
+Context to Deployment (`skills/software-craftsmanship/SKILL.md`). Same rule:
+explicit answer required, not a default.
+
+- **System Context & ASRs**: who are the external actors/systems, what is the
+  explicit scope boundary, and which Architecturally Significant Requirements
+  (latency, throughput, availability, security, maintainability, observability)
+  constrain this change?
+- **Layered boundaries & dependency direction**: which layer owns this change
+  (delivery, application, domain, infrastructure)? Confirm dependencies point
+  inward toward domain logic and third-party libraries stay wrapped behind
+  adapters.
+- **Logical-to-physical mapping**: how do the logical components map to runtime
+  processes, build/packaging targets, and network or deployment zones?
+- **Traceability**: does the proposed code and deployment topology still match
+  the System model below? If not, update the model or fix the design — never
+  leave silent drift.
+
 ## System Surface
 
 Standing frontier nodes for `grilling` when a change spans more than one
@@ -75,7 +95,7 @@ before implementation starts, not just before shipping it.
   way to limit exposure (flag, canary, percentage rollout) rather than an
   all-or-nothing cutover?
 
-These three surfaces produce three different artifacts, and mixing them up
+These four surfaces produce three different artifacts, and mixing them up
 is how context gets lost:
 
 - An answer that is load-bearing or hard to reverse becomes an ADR,
@@ -92,9 +112,11 @@ is how context gets lost:
 
 ## System model
 
-The answers to the System Surface questions above, once they settle:
-component boundaries, data flow, consistency guarantees, failure posture,
-capacity assumptions. Keep it current — a system model that describes an
-intended architecture rather than the running one is trusted and wrong.
+The answers to the Architecture Surface and System Surface questions above,
+once they settle: System Context (actors, external systems, ASRs/NFRs), layered
+logical boundaries, component boundaries, data flow, consistency guarantees,
+failure posture, capacity assumptions, and logical-to-physical deployment
+mapping. Keep it current — a system model that describes an intended
+architecture rather than the running one is trusted and wrong.
 
 <!-- Diagrams, component boundaries, data flow, as they get established. -->
