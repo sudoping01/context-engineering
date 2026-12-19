@@ -100,6 +100,9 @@ gets lost.
   to each side's primary source, never `--abort`.
 - **`git-safety`** — not a flow step, a standing gate. Install once; it
   blocks destructive git commands regardless of which flow is running.
+- **`sketchnote-slides`** — slides for a talk, defense or pitch in the
+  hand-drawn pastel style: one generated image per slide, each one checked,
+  then built into a PowerPoint deck with page numbers and videos.
 
 ## Precondition
 

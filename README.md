@@ -70,6 +70,11 @@ checklist, rather than trusting judgment alone.
     │   └── SKILL.md
     ├── router
     │   └── SKILL.md
+    ├── sketchnote-slides
+    │   ├── assets
+    │   ├── references
+    │   ├── scripts
+    │   └── SKILL.md
     ├── software-craftsmanship
     │   └── SKILL.md
     ├── system-design
@@ -128,3 +133,7 @@ git-safety). Short version:
    respectively.
 7. **`git-safety`** is installed once, not run per task — it's a standing
    gate underneath everything else.
+
+Outside the engineering flow, **`sketchnote-slides`** makes presentation decks
+in a hand-drawn pastel style: each slide is generated as one image, checked,
+then assembled into a PowerPoint with page numbers and videos.
