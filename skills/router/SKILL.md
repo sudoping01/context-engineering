@@ -102,7 +102,7 @@ gets lost.
   blocks destructive git commands regardless of which flow is running.
 - **`sketchnote-slides`** — slides for a talk, defense or pitch in the
   hand-drawn pastel style: one generated image per slide, each one checked,
-  then built into a PowerPoint deck with page numbers and videos.
+  then built into a PowerPoint deck with page numbers.
 
 ## Precondition
 

@@ -136,4 +136,4 @@ git-safety). Short version:
 
 Outside the engineering flow, **`sketchnote-slides`** makes presentation decks
 in a hand-drawn pastel style: each slide is generated as one image, checked,
-then assembled into a PowerPoint with page numbers and videos.
+then assembled into a PowerPoint with page numbers.

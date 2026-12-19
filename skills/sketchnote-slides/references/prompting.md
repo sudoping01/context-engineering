@@ -78,12 +78,6 @@ which cells to tint green or lilac, and keep it to about eight rows. Check every
 **Results: real photos or screenshots.** Pass them in `inputs` with "keep the photo exactly as it is";
 if the model still redraws them, paste the original over them with `paste_image.py`.
 
-**Video slide.** Ask for empty screens and fill them in the deck: "Two large empty video screens side by
-side, each about 44% of the slide width and 16:10 in shape, drawn as simple hand-drawn monitor frames.
-The inside of each screen must be completely empty, one flat uniform light grey colour (#E6E6E6), with
-no drawing, no text, no play button and no texture inside." Put a small tag above each screen and a
-caption under it. `build_pptx.py` finds the grey screens and places the videos.
-
 **Takeaways.** Four cards in a 2x2 grid, numbered yellow badges, an icon each, a bold first sentence
 then one line of explanation. Bottom bar with the single most important point.
 
@@ -106,7 +100,6 @@ doodles in the corners.
 | Icons contain letters or fake words | Add "Icons must contain no text or letters." |
 | A vague drawing instruction gives a confusing picture ("colored mask blobs") | Describe what the viewer should recognise ("colored segmentation outlines drawn around small objects") |
 | A page number appears in the image | The style paragraph forbids it; regenerate. Numbers are added by `build_pptx.py` |
-| The video screen is not empty (play button, texture) | Repeat the "completely empty, one flat uniform light grey" sentence; regenerate |
 | A slide says something no longer true (an old claim, an old number) | Fix the prompt in `slides.json` first, then regenerate, so the next rebuild doesn't bring it back |
 
 Regenerating is cheap (about 20-30 s a slide) and every attempt is kept as `NN_vK.png`, so you can go
