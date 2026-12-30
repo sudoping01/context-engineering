@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Router
 
-Nobody remembers eighteen skills. This is the map.
+Nobody remembers twenty skills. This is the map.
 
 ## Main flow: idea to shipped
 
@@ -103,6 +103,12 @@ gets lost.
 - **`sketchnote-slides`** — slides for a talk, defense or pitch in the
   hand-drawn pastel style: one generated image per slide, each one checked,
   then built into a PowerPoint deck with page numbers.
+- **`product-film`** — a promo film or advert of a physical product: 3D
+  model, places, shots, music and edit, all in code, checked picture by
+  picture.
+- **`product-tutorial-video`** — a narrated how-to video of a software
+  product, filmed on its real screens, with secrets hidden before they are
+  drawn.
 
 ## Precondition
 
