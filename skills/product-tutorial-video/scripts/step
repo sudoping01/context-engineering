@@ -1,0 +1,5 @@
+#!/usr/bin/env python3
+import socket,sys,os
+s=socket.socket(socket.AF_UNIX); s.connect(os.path.dirname(os.path.abspath(__file__))+"/sock/d"); s.sendall(sys.stdin.read().encode()); s.shutdown(1)
+while (d:=s.recv(65536)): print(d.decode(),end="")
+print()
