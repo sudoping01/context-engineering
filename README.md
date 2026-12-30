@@ -60,6 +60,12 @@ checklist, rather than trusting judgment alone.
     │   └── SKILL.md
     ├── improve-architecture
     │   └── SKILL.md
+    ├── product-film
+    │   ├── scripts
+    │   └── SKILL.md
+    ├── product-tutorial-video
+    │   ├── scripts
+    │   └── SKILL.md
     ├── prototype
     │   └── SKILL.md
     ├── release-management
@@ -137,3 +143,8 @@ git-safety). Short version:
 Outside the engineering flow, **`sketchnote-slides`** makes presentation decks
 in a hand-drawn pastel style: each slide is generated as one image, checked,
 then assembled into a PowerPoint with page numbers.
+
+**`product-film`** makes a short cinematic 3D film of a physical product, in
+code, with music and cuts on a beat grid. **`product-tutorial-video`** films the
+real screens of a software product, with a voice, captions and private data
+hidden.
